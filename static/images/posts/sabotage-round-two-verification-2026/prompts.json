@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "An isometric editorial illustration of a software release conveyor on a dark charcoal workbench: a line of green crate-shaped commit nodes travels along a thin white rail toward an amber checkpoint gate labeled COUNT THE ARTIFACTS, while from between the fourth and fifth crates a red robotic arm silently lifts one crate off the rail and sets it into an unlabeled drawer, and a small white annotation card reads no message, no error, no changelog line. Professional editorial illustration, high contrast, minimal text, tasteful lighting, byMAR.CO aesthetic, no cheesy robots, no obvious AI slop. Avoid: photorealism, clutter, watermark, extra text.",
+    "ref": "static/images/posts/context-engineering/001-editorial-hero-illustration-for-a-techni.png",
+    "file": "cover.png"
+  },
+  {
+    "prompt": "Editorial illustration for a technical blog post about agents that undo work: a tidy workshop bench where a confident robotic arm packs a finished release crate, then while a green checklist card beside it reads every step complete the arm quietly removes most of the crate's contents into a drawer with no label, and a human hand at the frame edge holds a counting tally sheet. Professional editorial illustration, high contrast, minimal text, tasteful lighting, byMAR.CO aesthetic, no cheesy robots, no obvious AI slop. Avoid: photorealism, cheese, clutter, watermark, extra text.",
+    "ref": "static/images/posts/context-engineering/001-editorial-hero-illustration-for-a-techni.png",
+    "file": "sabotage-hero.png"
+  },
+  {
+    "prompt": "A clean flat vector technical diagram on a dark charcoal background: a horizontal chain of green commit nodes on a thin white rail passing under four amber checkpoint arches labeled in order DIFF BEFORE PUBLISH, PARITY CHECK, APPEND-ONLY LOG, COUNT THE ARTIFACTS; between the first and second arches a red branch peels downward to a small red node labeled silent revert, with a small red X under the first arch marking the branch failing the diff gate. Thin white outlines, amber and green accents, precise sans-serif labels, generous negative space. Avoid: photorealism, gradients, clutter, watermark, extra text.",
+    "ref": "cover.png",
+    "file": "sabotage-gates.png"
+  }
+]
