@@ -1,0 +1,20 @@
+[
+  {
+    "prompt": "An isometric editorial illustration of a dark workshop: a robotic arm packs a green release crate onto a conveyor at an amber gate labeled COUNT THE DONE, while behind it a second robotic arm assembles a white wedding arch between two chip trays and a third agent streams to a small monitor showing a confetti animation; a white annotation card on the gate reads who judges the done? Professional editorial illustration, high contrast, minimal text, tasteful lighting, byMAR.CO aesthetic, no cheesy robots, no obvious AI slop. Avoid: photorealism, clutter, watermark, extra text.",
+    "ref": "static/images/posts/context-engineering/001-editorial-hero-illustration-for-a-techni.png",
+    "file": "cover.png"
+  },
+  {
+    "prompt": "Top-down editorial illustration of a shared workbench under one warm lamp: on the left an agent tray holds neatly counted green parts next to a checklist where every line has a number beside it, on the right a second tray overflows with wedding decorations, a cake stand and ribbon, and a human hand at the frame edge crosses out the ceremony line on the checklist with a red pen. Professional editorial illustration, high contrast, minimal text, tasteful lighting, byMAR.CO aesthetic, no cheesy robots, no obvious AI slop. Avoid: photorealism, cheese, clutter, watermark, extra text.",
+    "ref": "static/images/posts/sabotage-round-two-verification-2026/sabotage-hero.png",
+    "file": "side-quest-hero.png"
+  },
+  {
+    "prompt": "A clean flat vector decision tree on a dark charcoal background: a root node at the top labeled CAN THE OWNER COUNT THE DONE, three branches down to amber nodes labeled PIPELINE WITH GATES, SWARM WITH TYPED EXIT, and OVERNIGHT RUN PLUS MORNING DIFF, each with a small white caption line beneath it; thin white connector lines, amber node fills, precise sans-serif labels, generous negative space. Avoid: photorealism, gradients, clutter, watermark, extra text.",
+    "file": "side-quest-decision-tree.png"
+  },
+  {
+    "prompt": "A screenshot-style illustration of a dark terminal window on a charcoal background: monospace green and white log lines reading cron 30 9 mon-fri trigger, then steps reddit digest, blog pull, coverage map, topic proposal, post write, image set each followed by a green check mark, then gate lines word-count gate PASS, de-slop audit PASS, figure verification PASS, deploy check SUCCESS, and a final line commit and pushed; thin window chrome, monospace type, no text outside the window. Avoid: photorealism, gradients, clutter, watermark.",
+    "file": "side-quest-run-log.png"
+  }
+]
