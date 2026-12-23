@@ -1,0 +1,15 @@
+[
+  {
+    "prompt": "An editorial illustration in a dim server room: a three-slot leaderboard podium made of steel stands against a rack of sleeping GPUs; the first medal slot holds a dense GPU rack node, the second slot holds an open laptop glowing mid-benchmark, the third slot holds a pair of cracked-screen phones connected by a single Ethernet cable; beside the podium a wall board of measurement dials shows needles at device, quant, context and serving flags; professional editorial illustration, high contrast, minimal text, tasteful lighting, byMAR.CO aesthetic, no cheesy robots, no obvious AI slop. Avoid: photorealism, clutter, watermark, extra text.",
+    "ref": "static/images/posts/context-engineering/001-editorial-hero-illustration-for-a-techni.png",
+    "file": "cover.png"
+  },
+  {
+    "prompt": "A clean flat vector diagram on a dark charcoal background: four circular dials in a row labeled DEVICE, QUANT, CONTEXT, SERVING FLAGS; the first two dials carry small amber tags reading PINNED BY THE LEADERBOARD, the last two carry white tags reading OPEN COLUMNS; beneath CONTEXT a one-line white caption reads 250k context survives, beneath SERVING FLAGS a one-line white caption reads flags change everything; thin white outlines, amber accents, precise sans-serif labels, generous negative space. Avoid: photorealism, gradients, clutter, watermark, extra text.",
+    "file": "measurement-axes.png"
+  },
+  {
+    "prompt": "A screenshot-style illustration of two terminal panels side by side on a charcoal background: left panel titled render box with monospace green lines reading model qwen4-35B-A3B Q4_K_M, ngl 99, pp 812 t/s, tg 90 t/s, ctx 32768; right panel titled phone rig with monospace white lines reading model qwen4-35B-A3B Q4, rpc 2x16gb, pp 115 t/s, tg 25 t/s, ctx 262144, cost 340 usd; thin window chrome, monospace type, no text outside the panels. Avoid: photorealism, gradients, clutter, watermark.",
+    "file": "bench-log.png"
+  }
+]
