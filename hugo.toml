@@ -1,5 +1,5 @@
 baseURL = 'https://blog.bymar.co/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'blog.byMAR.CO'
 disableAliases = true
 theme = 'hugo-PaperMod'
