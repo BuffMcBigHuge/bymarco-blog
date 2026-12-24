@@ -1,0 +1,15 @@
+[
+  {
+    "prompt": "Editorial illustration of a dim utility wall beside a home-office desk at night: three old-style panel meters mounted in a row, the left one a subscription dial with its needle pinned behind a small amber lock plate, the middle one a token counter mid-count with rolling drums, the right one a watt meter with a live amber needle; below them a smart plug on a power strip glows green; a coffee cup steams on the desk and a clock reads 11:52; professional editorial illustration, high contrast, minimal text, tasteful lighting, byMAR.CO aesthetic, no cheesy robots, no obvious AI slop. Avoid: photorealism, clutter, watermark, extra text.",
+    "ref": "static/images/posts/context-engineering/001-editorial-hero-illustration-for-a-techni.png",
+    "file": "cover.png"
+  },
+  {
+    "prompt": "A clean flat vector diagram on a dark charcoal background: three panel meters in a row labeled SUBSCRIPTION, API, and WATTS; under SUBSCRIPTION a white caption reads locks after small workloads, under API a white caption reads bill shock on burst weeks, under WATTS a white caption reads heat and wear; thin white outlines, one amber needle accent per meter, precise sans-serif labels, generous negative space. Avoid: photorealism, gradients, clutter, watermark, extra text.",
+    "file": "meters-diagram.png"
+  },
+  {
+    "prompt": "A screenshot-style illustration of a dark terminal window on a charcoal background titled ledger/2026-12.md with monospace white and green lines reading meter_subscription 40.00 usd, meter_api 61.40 usd, meter_watts 35.0 kwh = 3.26 usd, visible_cash_total 101.40 usd, and a final green line plug-rendervox 1.08 kW draw 28.4 kwh mtd; thin window chrome, monospace type, no text outside the window. Avoid: photorealism, gradients, clutter, watermark.",
+    "file": "ledger-log.png"
+  }
+]
