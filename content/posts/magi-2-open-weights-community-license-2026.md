@@ -31,9 +31,9 @@ ShowWordCount: true
 ShowRssButtonInSectionTermListPage: true
 UseHugoToc: true
 cover:
-  image: "images/magi-2-open-weights-community-license-2026/cover.jpg"
-  alt: "A dark studio scene with a single cinematic light source, generated as a proof-of-concept for the byMAR.CO house style"
-  caption: "The cover for this post. The point of the post is that models like MAGI-2 need hardware you are not likely to have."
+  image: "images/posts/magi-2-open-weights-community-license-2026/cover.jpg"
+  alt: "A single industrial server rack in a dark room, lit by blue-white LEDs and a warm side light, receding into darkness. The scale of enterprise AI infrastructure."
+  caption: "The hardware bar for running MAGI-2: 8 GPUs with roughly 240 GB of memory each."
   relative: true
   hidden: false
 ---
