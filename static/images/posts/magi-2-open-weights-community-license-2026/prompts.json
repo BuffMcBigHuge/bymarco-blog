@@ -1,0 +1,12 @@
+[
+  {
+    "slot": "cover",
+    "file": "cover.jpg",
+    "source": "generated",
+    "model": "gemini-nano-banana-3",
+    "prompt": "A wide cinematic frame, dark studio atmosphere, a single large industrial server rack glowing faintly with blue-white LED indicators, the scale of enterprise AI infrastructure, moody chiaroscuro lighting, photorealistic, high contrast, professional editorial photography, no text, no logos, no people, the rack recedes into darkness with a single warm light source from the side",
+    "aspect": "16:9",
+    "size": "2K",
+    "downscaled_to": "1800x1013 JPEG q4"
+  }
+]
