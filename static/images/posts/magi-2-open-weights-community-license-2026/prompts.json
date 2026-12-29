@@ -10,25 +10,52 @@
     "downscaled_to": "1800x1013 JPEG q4"
   },
   {
-    "slot": "proof-sample-guitar",
+    "slot": "proof-sample-harmonica-video",
+    "file": "videos/harmonica.mp4",
+    "source": "X community output, downloaded and re-encoded",
+    "attribution": "MAGI-2 closed-API output, harmonica performance with synced audio, posted by @freeeebird2300 on X, Dec 28, 2026",
+    "url": "https://x.com/freeeebird2300/status/2137942925690741129",
+    "original": "https://video.twimg.com/amplify_video/2137942717875494912/vid/avc1/1280x720/Zy7JzWimYVBvAy05.mp4",
+    "format": "H.264, 720p, 1.7 MB, re-encoded from X source"
+  },
+  {
+    "slot": "proof-sample-box-mom-video",
+    "file": "videos/box-mom.mp4",
+    "source": "X community output, downloaded and re-encoded",
+    "attribution": "MAGI-2 closed-API output, 30s single-pass generation, posted by @FalconG_J on X, Dec 28, 2026",
+    "url": "https://x.com/FalconG_J/status/2137942972662780020",
+    "original": "https://video.twimg.com/amplify_video/2137933779583086593/vid/avc1/1280x720/WHH-vs--HCxJS9bL.mp4",
+    "format": "H.264, 720p, 2.5 MB, re-encoded from X source"
+  },
+  {
+    "slot": "proof-sample-city-video",
+    "file": "videos/city-tap.mp4",
+    "source": "X community output, downloaded and re-encoded",
+    "attribution": "MAGI-2 closed-API output, city block lighting sequence, posted by @PeterKL87 on X, Dec 28, 2026",
+    "url": "https://x.com/PeterKL87/status/2137942724779082097",
+    "original": "https://video.twimg.com/amplify_video/2137942667942064128/vid/avc1/1678x720/TjngxHKIMbmh5Diw.mp4",
+    "format": "H.264, 720p, 2.5 MB, re-encoded from X source"
+  },
+  {
+    "slot": "proof-sample-guitar-still",
     "file": "outputs/guitar-groove.jpg",
-    "source": "hotlinked from X",
+    "source": "hotlinked from X (thumbnail only, video embedded above)",
     "attribution": "MAGI-2 output from the closed API, posted by @freeeebird2300 on X, Dec 28, 2026",
     "url": "https://x.com/freeeebird2300/status/2137941154184454144",
     "original": "https://pbs.twimg.com/amplify_video_thumb/2137941154184454144/img/2Vz-jEYGUyN2hM42.jpg"
   },
   {
-    "slot": "proof-sample-anime",
+    "slot": "proof-sample-anime-still",
     "file": "outputs/jet-racers-anime.jpg",
-    "source": "hotlinked from X",
+    "source": "hotlinked from X (thumbnail only, referenced in text)",
     "attribution": "MAGI-2 output from the closed API, posted by @IwayanLeonardo on X, Dec 28, 2026",
     "url": "https://x.com/IwayanLeonardo/status/2137941027835215872",
     "original": "https://pbs.twimg.com/amplify_video_thumb/2137941027835215872/img/Uk4n-ygrY55ttC7A.jpg"
   },
   {
-    "slot": "proof-sample-ocean",
+    "slot": "proof-sample-ocean-still",
     "file": "outputs/ocean-perspective.jpg",
-    "source": "hotlinked from X",
+    "source": "hotlinked from X (thumbnail only, referenced in text)",
     "attribution": "MAGI-2 output from the closed API, posted by @VxRender on X, Dec 28, 2026",
     "url": "https://x.com/VxRender/status/2137940820946771968",
     "original": "https://pbs.twimg.com/amplify_video_thumb/2137940820946771968/img/3_FFGFzZKyzDhPbi.jpg"

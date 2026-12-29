@@ -82,21 +82,30 @@ Within hours of the weight release, X filled with outputs from people running th
 
 One post shows a guitarist cutting through a groove, string by string, with the audio and video synced in a way that used to require two separate pipelines and a lip-sync pass. [freeeebird2300](https://x.com/freeeebird2300/status/2137941154184454144) posted a guitar session and a drum performance the same day, both with the MAGI-2 watermark, both sounding like they were recorded with a microphone in the room.
 
-![MAGI-2 output: guitar groove, audio and video synced in one pass](/images/posts/magi-2-open-weights-community-license-2026/outputs/guitar-groove.jpg)
+<video controls preload="metadata" style="width:100%;border-radius:8px">
+  <source src="/images/posts/magi-2-open-weights-community-license-2026/videos/harmonica.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
-*MAGI-2 output from the closed API. Guitar performance with synced audio, posted by [@freeeebird2300](https://x.com/freeeebird2300/status/2137941154184454144) on X, December 28, 2026. Thumbnail frame from the original video.*
+*MAGI-2 closed-API output: harmonica performance with synced audio, posted by [@freeeebird2300](https://x.com/freeeebird2300/status/2137942925690741129) on X, December 28, 2026. Video compressed for web delivery; original posted on X.*
 
-Another shows an anime scene with five jet racers and a goose that is late. [IwayanLeonardo](https://x.com/IwayanLeonardo/status/2137941027835215872) generated it with a prompt that reads like a sketch comedy bit. The consistency between characters across shots is the thing to look at. That is the MoE architecture doing what the architecture is supposed to do: keeping the scene coherent across cuts.
+The scene from [@FalconG_J](https://x.com/FalconG_J/status/2137942972662780020) is a 30-second single-pass generation of a woman packing a box that keeps adding items after she closes it. The duration is the point: 30 seconds of coherent generation, start to finish, in one forward pass.
 
-![MAGI-2 output: anime jet racers, character consistency across shots](/images/posts/magi-2-open-weights-community-license-2026/outputs/jet-racers-anime.jpg)
+<video controls preload="metadata" style="width:100%;border-radius:8px">
+  <source src="/images/posts/magi-2-open-weights-community-license-2026/videos/box-mom.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
-*MAGI-2 output from the closed API. Anime scene with five characters and consistent style across cuts, posted by [@IwayanLeonardo](https://x.com/IwayanLeonardo/status/2137941027835215872) on X, December 28, 2026.*
+*MAGI-2 closed-API output: 30-second single-pass generation, a woman packing a box. Posted by [@FalconG_J](https://x.com/FalconG_J/status/2137942972662780020) on X, December 28, 2026.*
 
-The ocean perspective shot from [@VxRender](https://x.com/VxRender/status/2137940820946771968) is the kind of output that used to be a Kling demo reel clip. The camera moves through water in a way that reads as physical. The sound is not a royalty-free library track; it is generated in the same pass.
+The city scene from [@PeterKL87](https://x.com/PeterKL87/status/2137942724779082097) shows a single tap bringing a city block back to life, with windows lighting up in sequence and traffic starting to move. The camera holds steady and the lighting shifts from dark to full street scene across the clip.
 
-![MAGI-2 output: ocean perspective, physical camera movement with generated sound](/images/posts/magi-2-open-weights-community-license-2026/outputs/ocean-perspective.jpg)
+<video controls preload="metadata" style="width:100%;border-radius:8px">
+  <source src="/images/posts/magi-2-open-weights-community-license-2026/videos/city-tap.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
-*MAGI-2 output from the closed API. Underwater camera perspective with generated ambient audio, posted by [@VxRender](https://x.com/VxRender/status/2137940820946771968) on X, December 28, 2026.*
+*MAGI-2 closed-API output: city block lighting up from a single tap. Posted by [@PeterKL87](https://x.com/PeterKL87/status/2137942724779082097) on X, December 28, 2026.*
 
 These are from the closed API, not the open weights. Whether the open weights match this quality is the question the next 48 hours of community runs will answer. There are already five [Hugging Face Spaces](https://huggingface.co/sand-ai/MAGI-2) running MAGI-2 variants, including one on ZeroGPU that anyone can hit, and a [vLLM recipe](https://recipes.vllm.ai/sand-ai/MAGI-2) with launch commands and benchmarks for five GPU vendors. The [SGLang cookbook](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) has inference examples and ROCm setup. The infrastructure for community verification is there; the hardware is the bottleneck.
 
