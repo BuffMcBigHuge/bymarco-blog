@@ -37,27 +37,27 @@
     "format": "H.264, 720p, 2.5 MB, re-encoded from X source"
   },
   {
-    "slot": "proof-sample-guitar-still",
-    "file": "outputs/guitar-groove.jpg",
-    "source": "hotlinked from X (thumbnail only, video embedded above)",
-    "attribution": "MAGI-2 output from the closed API, posted by @freeeebird2300 on X, Dec 28, 2026",
-    "url": "https://x.com/freeeebird2300/status/2137941154184454144",
-    "original": "https://pbs.twimg.com/amplify_video_thumb/2137941154184454144/img/2Vz-jEYGUyN2hM42.jpg"
+    "slot": "running-locally-qtip-comparison-video",
+    "file": "videos/qtip-vs-w4a8.mp4",
+    "source": "Downloaded from HF (Alissonerdx/MAGI-2-ComfyUI/samples/fh_w4a8_vs_qtip2.mp4)",
+    "attribution": "Same-seed W4A8 vs QTIP 2-bit comparison, barista scene, 640x352 5s 16 steps, by Alisson Anjos, Dec 28, 2026",
+    "original": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/samples/fh_w4a8_vs_qtip2.mp4",
+    "format": "H.264, 720p, 784 KB, as-hosted"
   },
   {
-    "slot": "proof-sample-anime-still",
-    "file": "outputs/jet-racers-anime.jpg",
-    "source": "hotlinked from X (thumbnail only, referenced in text)",
-    "attribution": "MAGI-2 output from the closed API, posted by @IwayanLeonardo on X, Dec 28, 2026",
-    "url": "https://x.com/IwayanLeonardo/status/2137941027835215872",
-    "original": "https://pbs.twimg.com/amplify_video_thumb/2137941027835215872/img/Uk4n-ygrY55ttC7A.jpg"
+    "slot": "running-locally-goku-video",
+    "file": "videos/goku-willsmith.mp4",
+    "source": "Downloaded from HF (Alissonerdx/MAGI-2-ComfyUI/samples/goku_willsmith_12s.mp4)",
+    "attribution": "12.24s multi-shot anime crossover, 153 frames, 35,368 tokens, by Alisson Anjos, Dec 28, 2026",
+    "original": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/samples/goku_willsmith_12s.mp4",
+    "format": "H.264, 720p, 1.5 MB, as-hosted"
   },
   {
-    "slot": "proof-sample-ocean-still",
-    "file": "outputs/ocean-perspective.jpg",
-    "source": "hotlinked from X (thumbnail only, referenced in text)",
-    "attribution": "MAGI-2 output from the closed API, posted by @VxRender on X, Dec 28, 2026",
-    "url": "https://x.com/VxRender/status/2137940820946771968",
-    "original": "https://pbs.twimg.com/amplify_video_thumb/2137940820946771968/img/3_FFGFzZKyzDhPbi.jpg"
+    "slot": "running-locally-r2v-video",
+    "file": "videos/r2v-showcase.mp4",
+    "source": "Downloaded from HF (Alissonerdx/MAGI-2-ComfyUI/samples/r2v_showcase_side_by_side.mp4)",
+    "attribution": "R2V showcase: Grandpa+T-Rex and Grandma+CEO Cat, 8.08s each, 44.1 kHz stereo, by Alisson Anjos, Dec 28, 2026",
+    "original": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/samples/r2v_showcase_side_by_side.mp4",
+    "format": "H.264, 720p, 2.8 MB, as-hosted"
   }
 ]

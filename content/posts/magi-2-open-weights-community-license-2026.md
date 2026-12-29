@@ -72,9 +72,132 @@ Even if the license did not matter, the hardware requirement would keep most peo
 
 The community started responding the same day. [mesmertech](https://huggingface.co/mesmertech) uploaded three quantized versions of the full MAGI-2 weights on December 28: [INT4-ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot), [INT8-ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT8-ConvRot), and [W4A8-ConvRot](https://huggingface.co/mesmertech/MAGI-2-W4A8-ConvRot). Each carries the same "other" license designation as the original. These are derivatives of the model, which means they fall under the same community license, including the commercial restrictions.
 
-INT4 quantization of a 482B model comes to roughly 240 GB, which is still 8x 30 GB or 4x 60 GB, while INT8 lands around 482 GB. The quantization work matters, but it does not turn MAGI-2 into a single-card model. It turns it into something you might run on a small cluster instead of a big one. I have not tested these quantized versions and I do not have the hardware to do so, so I cannot speak to how they affect generation quality at 540p or 720p.
+INT4 quantization of a 482B model comes to roughly 240 GB, which is still 8x 30 GB or 4x 60 GB, while INT8 lands around 482 GB. The quantization work matters, but it does not turn MAGI-2 into a single-card model. It turns it into something you might run on a small cluster instead of a big one.
+
+Alisson Anjos shipped a full ComfyUI quantization pipeline 48 hours after the release. The QTIP 2-bit variant is 128 GB and runs on 8-32 GB VRAM via NVMe streaming. The measured performance is in the section below; the short version is 4 minutes 17 seconds for a 5-second clip on a 32 GB GPU with 128 GB RAM, with PSNR and SSIM data to back up the quality claim.
 
 What I can say is that the gap between "open weights" and "runnable by you" is the recurring pattern in this field. MiniMax H3 needed 8 GPUs; MAGI-2 needs 8 GPUs with more memory per card. The quantized versions will lower the bar, and the bar will still be there.
+
+## The community cracked the hardware bar in 48 hours
+
+The hardware section above describes the problem. The community answered it before the week was out.
+
+Alisson Anjos (GitHub: [alisson-anjos](https://github.com/alisson-anjos), X: [@Alissonerdx](https://huggingface.co/Alissonerdx)) built a complete ComfyUI node package and quantization suite for MAGI-2. The repo, [`alisson-anjos/MAGI-2-ComfyUI`](https://github.com/alisson-anjos/MAGI-2-ComfyUI), has 62 stars and 4 forks as of writing, and the weights are hosted at [`Alissonerdx/MAGI-2-ComfyUI`](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI). They ship the day after the model dropped.
+
+The approach is not new in spirit. Quantize the weights, stream from disk, let the user pick the tradeoff. The execution is specific to MAGI-2's architecture and it works.
+
+### Four quantization tiers
+
+| Variant | Size on disk | Runs on | Speed | Quality vs BF16 |
+| --- | ---: | --- | --- | --- |
+| `QTIP 2-bit` | 128 GB | 8-32 GB VRAM, 64-128 GB RAM | Fast | PSNR 14.7-17.8 dB, SSIM 0.68-0.77 |
+| `lf-ternary` (1.60 bpw) | 113 GB | 8-32 GB VRAM, 32-64 GB RAM | Fast | Best progressive sweet spot |
+| `lf-2bit` (2.00 bpw) | 150 GB | 16-32 GB VRAM, 128 GB RAM | Fast | Sharper than ternary |
+| `W4A8 int` (4-bit) | 256 GB | 24-32 GB VRAM, 128 GB RAM | Slower | Closest to 965 GB BF16 |
+
+All four run from 8-32 GB VRAM via `O_DIRECT` / Windows `FILE_FLAG_NO_BUFFERING` disk streaming. The key insight is that the model loads layer by layer from NVMe into VRAM on demand, so the VRAM bar is the working set of one layer plus activations, not the full model. The 32 GB RTX 5090 with 128 GB RAM holds the entire 128 GB QTIP 2-bit model resident in VRAM + RAM with zero SSD reads after the first step.
+
+Add roughly 20 GB for the Qwen3.5-27B text encoder (also quantized to W4A8, 17 GB) and the three VAEs.
+
+### The ComfyUI node package
+
+The repo installs into `ComfyUI/custom_nodes/MAGI-2-ComfyUI` and provides:
+
+- A `MAGI-2 · Load Model` node that auto-detects your hardware and picks the right streaming parameters.
+- T2V, I2V, and R2V workflow templates in the `examples/` directory.
+- A `download_models.py` script that fetches the quantized weights, the text encoder, and the VAEs in one command.
+- Selectable attention backends: Default, Flash H8, SageAttention, Sol Sparse (experimental), and Spark.
+- Chunked FP32 HyperConnection that saves 5-11.5 GiB of transient VRAM on 12-second clips.
+- DMD2 distillation LoRAs that cut generation from 16 steps to 4-6 steps.
+
+The most recent push was today, December 29, at 16:09 UTC. The README says "new nodes, speedups, and workflows ship frequently. Always update before running benchmarks." This is an active build, not a weekend project.
+
+### Verified performance on consumer hardware
+
+Alisson published same-seed comparisons between W4A8 (4-bit) and QTIP 2-bit on a simulated consumer PC with 32 GB VRAM and 128 GB RAM at 640×352, 5 seconds, 16 steps:
+
+| Metric | W4A8 (4-bit, 256 GB) | QTIP 2-bit (128 GB) |
+| --- | ---: | ---: |
+| Time per clip | 11m 34s | 4m 17s |
+| Steady sec/step | 43.3s | 13.9s |
+| Peak VRAM | 66.9 GiB | 24.5 GiB |
+| Peak RAM | — | 98.5 GiB |
+| PSNR vs each other | — | 14.73 dB (barista) / 17.76 dB (fox) |
+| SSIM | — | 0.6797 / 0.7657 |
+| Audio correlation | — | 0.891 / 0.930 |
+
+<video controls preload="metadata" style="width:100%;border-radius:8px">
+  <source src="/images/posts/magi-2-open-weights-community-license-2026/videos/qtip-vs-w4a8.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+*W4A8 vs QTIP 2-bit, same seed (77), barista portrait and hands, 640×352, 5 seconds, 16 steps. QTIP 2-bit at 128 GB total is 3× faster than W4A8 at 256 GB. Source: [Alissonerdx/MAGI-2-ComfyUI](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI).*
+
+QTIP 2-bit is 3× faster and uses 2.7× less VRAM than W4A8. The PSNR numbers say the two quantizations disagree by roughly 15-18 dB, which is meaningful but not catastrophic. The audio correlation at 0.89-0.93 means the sound tracks are close. This is the version you run if you have a 32 GB GPU and 128 GB of RAM and you want a clip in 4 minutes instead of 11.
+
+### The 12-second multi-shot
+
+The showcase clip is a 12.24-second anime crossover: Goku charges a Kamehameha, Will Smith eats spaghetti, the Kamehameha hits the house. Three shots, two modalities (anime and photorealistic live action), one forward pass, 35,368 tokens, 44.1 kHz stereo audio, 16 steps with Turbo 1.9× cache mode (three steps skipped).
+
+<video controls preload="metadata" style="width:100%;border-radius:8px">
+  <source src="/images/posts/magi-2-open-weights-community-license-2026/videos/goku-willsmith.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+*12.24 seconds, 153 frames, 35,368 tokens, 44.1 kHz stereo, 16 steps with 3 cache-skipped. W4A16 audio/text outlier protection, Turbo 1.9× first-block cache. Source: [Alissonerdx/MAGI-2-ComfyUI](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI).*
+
+Total end-to-end time was 13.4 minutes on the benchmark machine. Text encode took 4.8 seconds. Decode (TurboVAED + EAR_VAE) took 3.61 GiB peak VRAM. The three skipped steps (6, 8, 10) each took 4.7-4.8 seconds, compared to roughly 13.9 seconds for a full step.
+
+### Reference-to-video
+
+The R2V mode takes reference images and generates video that continues or transforms them. The showcase pairs a grandpa reference with a T-Rex and a grandma reference with a CEO cat, both in 8-second clips with 44.1 kHz stereo.
+
+<video controls preload="metadata" style="width:100%;border-radius:8px">
+  <source src="/images/posts/magi-2-open-weights-community-license-2026/videos/r2v-showcase.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+*R2V showcase: Grandpa + T-Rex (1 ref) and Grandma + CEO Cat (2 refs), 8.08 seconds each, 44.1 kHz stereo. Source: [Alissonerdx/MAGI-2-ComfyUI](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI).*
+
+### The batch run
+
+Ten videos in one batch pass (seeds 100-109), 640×352 at 12.5 fps, 5 seconds each, 16 steps, Turbo 1.9× cache. Total: 48.5 minutes for 10 clips, or 4.8 minutes per video. Peak VRAM: 27.65 GiB. This is the layer-shared batching the node package enables: all ten share the same weight stream.
+
+The prompts and metrics for all ten are in [`SAMPLES.md`](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/blob/main/SAMPLES.md).
+
+### What you need to run it
+
+```bash
+# Clone the node package
+git clone https://github.com/alisson-anjos/MAGI-2-ComfyUI ComfyUI/custom_nodes/MAGI-2-ComfyUI
+cd ComfyUI/custom_nodes/MAGI-2-ComfyUI
+
+# Download the default QTIP 2-bit weights (~128 GB)
+python download_models.py --quant qtip2
+
+# Or pick a different tier
+python download_models.py --quant lf-ternary   # 113 GB, 1.60 bpw
+python download_models.py --quant lf-2bit      # 150 GB, sharpest 2-bit
+python download_models.py --quant w4a8         # 256 GB, max fidelity
+
+# Restart ComfyUI, load the MAGI-2 · Load Model node, pick your weights
+```
+
+Hardware floor: an 8-12 GB VRAM GPU, 32 GB RAM, and 150+ GB of NVMe space for the QTIP 2-bit weights plus the text encoder and VAEs. The RTX 5090 with 32 GB VRAM and 128 GB RAM is the sweet spot: the full 128 GB model stays resident and you get zero SSD reads after step 1.
+
+Three RTX 4090s with 24 GB each and 96 GB unified memory would run the QTIP 2-bit model at the same peak VRAM (24.5 GiB fits on a single 4090) but with 96 GB of RAM instead of 128 GB, which means roughly 30 GB of the model would stream from disk every step instead of staying resident. It works. It is slower. The 3×4090 setup is not the hardware this pipeline was benchmarked on, and the timings above come from a 32 GB VRAM + 128 GB RAM machine.
+
+### The distillation LoRAs
+
+The 16-step default is not the only option. The repo ships DMD2 distillation LoRAs that cut generation to 4-6 steps. The recommended file is `magi2_dmd2_v3_4-6step_WIP_g0042.safetensors` (109 MB), verified with QTIP 2-bit and W4A8. At 6 steps, a 5-second clip drops from roughly 14 seconds per step to about 84 seconds total denoise time. The quality cost is real. This is distillation, not magic. The speed gain is the difference between a demo and a workflow.
+
+### What this does to the hardware narrative
+
+The official MAGI-2 README says 8 GPUs with 240 GB each. That is the full-precision BF16 requirement and it is accurate for running the unquantized weights. The community answer, 48 hours later, is: quantize to 2-bit, stream from NVMe, run on one consumer GPU with 32 GB VRAM, generate a 5-second clip in 4 minutes. The PSNR between QTIP 2-bit and W4A8 is 15-18 dB, which is not identical but it is close enough that the difference shows up in a side-by-side comparison, not in a normal viewing experience.
+
+The hardware bar was not a wall. It was a starting position that the community lowered before the week was out. The 8×240GB number describes what you need to run the model as Sand AI intended it. The 1×32GB number describes what you need to run the model as it exists 48 hours later, thanks to someone who read the weights and wrote the code.
+
+That is the thing open weights are supposed to do. The license says you cannot train other models on the output. The quantization is a derivative. The LoRAs are derivatives. Whether those derivatives fall under the community license's commercial restrictions is a question the license does not answer clearly, and it is the question that matters for anyone building on this.
 
 ## What MAGI-2 actually generates
 
@@ -117,7 +240,7 @@ The closed API version of MAGI-2 was available before today's open release and w
 
 The open weights change the ceiling of what the community can build, assuming people can run it. The audio-video generation in a single pass is the capability that matters. Video models that generate audio as a separate step, or that do not generate audio at all, require a second model and a sync pass. MAGI-2 does it in one forward pass. That is an architectural advantage, and it is probably the reason the model is 482B parameters instead of 100B.
 
-What I cannot tell you is whether the open version matches the closed version in quality. I have no independent benchmark data for MAGI-2. Sand AI has not published a technical report comparing the two. The community has had the weights for hours. That will change over the next week. When it does, the interesting question is whether the quantized versions hold up at 720p or whether they fall apart at the resolution the full-precision weights target.
+What I cannot tell you is whether the open version matches the closed version in quality. The community has benchmark data now: Alisson's same-seed W4A8 vs QTIP 2-bit comparisons measure how close the quantized versions are to each other, not to the closed API. A direct comparison of the open weights against the closed API at 540p and 720p has not been published yet. The HF Spaces running MAGI-2 variants will make that comparison easier to do, and the quantized versions' ability to hold up at 720p is the open question.
 
 ## Bottom Line
 
@@ -147,3 +270,8 @@ The preview was Apache 2.0. The full model is not. If you were waiting for open 
 - [VxRender on X](https://x.com/VxRender/status/2137940820946771968): ocean perspective output from the closed API, Dec 28, 2026.
 - [MAGI-2 vLLM Recipe](https://recipes.vllm.ai/sand-ai/MAGI-2): launch commands and benchmarks for five GPU vendors.
 - [SGLang MAGI-2 Cookbook](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2): inference examples and ROCm setup.
+- [Alissonerdx/MAGI-2-ComfyUI on Hugging Face](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI): W4A8 and QTIP 2-bit quantized weights, sample videos, benchmark metrics.
+- [alisson-anjos/MAGI-2-ComfyUI on GitHub](https://github.com/alisson-anjos/MAGI-2-ComfyUI): ComfyUI custom nodes, workflow templates, DMD2 distillation LoRAs.
+- [SAMPLES.md](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/blob/main/SAMPLES.md): 10-video batch prompts and full metrics.
+- [LatentFlow](https://github.com/alisson-anjos/LatentFlow): the quantization engine used for all MAGI-2 ComfyUI variants.
+- [MAGI-2 Prompt Guide](https://sand.ai/resource/magi-2-prompt-guide/): official prompt structure for T2V, I2V, and R2V.
