@@ -8,5 +8,29 @@
     "aspect": "16:9",
     "size": "2K",
     "downscaled_to": "1800x1013 JPEG q4"
+  },
+  {
+    "slot": "proof-sample-guitar",
+    "file": "outputs/guitar-groove.jpg",
+    "source": "hotlinked from X",
+    "attribution": "MAGI-2 output from the closed API, posted by @freeeebird2300 on X, Dec 28, 2026",
+    "url": "https://x.com/freeeebird2300/status/2137941154184454144",
+    "original": "https://pbs.twimg.com/amplify_video_thumb/2137941154184454144/img/2Vz-jEYGUyN2hM42.jpg"
+  },
+  {
+    "slot": "proof-sample-anime",
+    "file": "outputs/jet-racers-anime.jpg",
+    "source": "hotlinked from X",
+    "attribution": "MAGI-2 output from the closed API, posted by @IwayanLeonardo on X, Dec 28, 2026",
+    "url": "https://x.com/IwayanLeonardo/status/2137941027835215872",
+    "original": "https://pbs.twimg.com/amplify_video_thumb/2137941027835215872/img/Uk4n-ygrY55ttC7A.jpg"
+  },
+  {
+    "slot": "proof-sample-ocean",
+    "file": "outputs/ocean-perspective.jpg",
+    "source": "hotlinked from X",
+    "attribution": "MAGI-2 output from the closed API, posted by @VxRender on X, Dec 28, 2026",
+    "url": "https://x.com/VxRender/status/2137940820946771968",
+    "original": "https://pbs.twimg.com/amplify_video_thumb/2137940820946771968/img/3_FFGFzZKyzDhPbi.jpg"
   }
 ]

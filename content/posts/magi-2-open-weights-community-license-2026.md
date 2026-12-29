@@ -76,6 +76,32 @@ INT4 quantization of a 482B model comes to roughly 240 GB, which is still 8x 30 
 
 What I can say is that the gap between "open weights" and "runnable by you" is the recurring pattern in this field. MiniMax H3 needed 8 GPUs; MAGI-2 needs 8 GPUs with more memory per card. The quantized versions will lower the bar, and the bar will still be there.
 
+## What MAGI-2 actually generates
+
+Within hours of the weight release, X filled with outputs from people running the closed API and the preview model. They are the only way to see what 482B parameters of audio-video generation looks like before the community gets its own runs going.
+
+One post shows a guitarist cutting through a groove, string by string, with the audio and video synced in a way that used to require two separate pipelines and a lip-sync pass. [freeeebird2300](https://x.com/freeeebird2300/status/2137941154184454144) posted a guitar session and a drum performance the same day, both with the MAGI-2 watermark, both sounding like they were recorded with a microphone in the room.
+
+![MAGI-2 output: guitar groove, audio and video synced in one pass](/images/posts/magi-2-open-weights-community-license-2026/outputs/guitar-groove.jpg)
+
+*MAGI-2 output from the closed API. Guitar performance with synced audio, posted by [@freeeebird2300](https://x.com/freeeebird2300/status/2137941154184454144) on X, December 28, 2026. Thumbnail frame from the original video.*
+
+Another shows an anime scene with five jet racers and a goose that is late. [IwayanLeonardo](https://x.com/IwayanLeonardo/status/2137941027835215872) generated it with a prompt that reads like a sketch comedy bit. The consistency between characters across shots is the thing to look at. That is the MoE architecture doing what the architecture is supposed to do: keeping the scene coherent across cuts.
+
+![MAGI-2 output: anime jet racers, character consistency across shots](/images/posts/magi-2-open-weights-community-license-2026/outputs/jet-racers-anime.jpg)
+
+*MAGI-2 output from the closed API. Anime scene with five characters and consistent style across cuts, posted by [@IwayanLeonardo](https://x.com/IwayanLeonardo/status/2137941027835215872) on X, December 28, 2026.*
+
+The ocean perspective shot from [@VxRender](https://x.com/VxRender/status/2137940820946771968) is the kind of output that used to be a Kling demo reel clip. The camera moves through water in a way that reads as physical. The sound is not a royalty-free library track; it is generated in the same pass.
+
+![MAGI-2 output: ocean perspective, physical camera movement with generated sound](/images/posts/magi-2-open-weights-community-license-2026/outputs/ocean-perspective.jpg)
+
+*MAGI-2 output from the closed API. Underwater camera perspective with generated ambient audio, posted by [@VxRender](https://x.com/VxRender/status/2137940820946771968) on X, December 28, 2026.*
+
+These are from the closed API, not the open weights. Whether the open weights match this quality is the question the next 48 hours of community runs will answer. There are already five [Hugging Face Spaces](https://huggingface.co/sand-ai/MAGI-2) running MAGI-2 variants, including one on ZeroGPU that anyone can hit, and a [vLLM recipe](https://recipes.vllm.ai/sand-ai/MAGI-2) with launch commands and benchmarks for five GPU vendors. The [SGLang cookbook](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) has inference examples and ROCm setup. The infrastructure for community verification is there; the hardware is the bottleneck.
+
+The GitHub repo includes a [`run_demo.sh`](https://github.com/SandAI-org/MAGI-2/blob/main/scripts/run_demo.sh) script that runs image-to-video from a sample image and prompt. The sample output is not in the repo, but the script is the fastest path from download to first clip if you have the GPUs.
+
 ## Where it sits and what comes next
 
 The closed API version of MAGI-2 was available before today's open release and was already competitive with Kling 4, Seedance 2.5, and MiniMax H3 on sample comparisons published by [ImagineArt](https://github.com/imagine-art/magi-2-api). At $0.10 per second through one provider's API, the cost of the closed version was not trivial but not absurd for production use.
@@ -107,3 +133,8 @@ The preview was Apache 2.0. The full model is not. If you were waiting for open 
 - [imagine-art/magi-2-api](https://github.com/imagine-art/magi-2-api): closed API comparison clips.
 - [Block Yuga on X](https://x.com/BlockYuga/status/2137596601988497538): community reaction, Dec 28, 2026.
 - [Peter Catania on X](https://x.com/petercat721/status/2137596478936010823): community reaction with full spec breakdown.
+- [freeeebird2300 on X](https://x.com/freeeebird2300/status/2137941154184454144): guitar groove output from the closed API, Dec 28, 2026.
+- [IwayanLeonardo on X](https://x.com/IwayanLeonardo/status/2137941027835215872): anime jet racers output from the closed API, Dec 28, 2026.
+- [VxRender on X](https://x.com/VxRender/status/2137940820946771968): ocean perspective output from the closed API, Dec 28, 2026.
+- [MAGI-2 vLLM Recipe](https://recipes.vllm.ai/sand-ai/MAGI-2): launch commands and benchmarks for five GPU vendors.
+- [SGLang MAGI-2 Cookbook](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2): inference examples and ROCm setup.
