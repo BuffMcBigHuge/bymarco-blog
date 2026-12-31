@@ -4,9 +4,10 @@
     "file": "cover.jpg",
     "source": "generated",
     "model": "gemini-nano-banana-3",
-    "prompt": "A vast dark server room at night, endless rows of rack-mounted computing equipment receding into darkness, a single warm light source glowing in the distance, the racks disappearing into shadow, the scale of a domestic AI training cluster, moody chiaroscuro lighting, photorealistic, high contrast, professional editorial photography, no text, no logos",
+    "prompt": "A lone human silhouette stands in the foreground of a vast, dark data center, looking up at a towering wall of server racks that recede into shadow on both sides. One single rack on the upper level glows warm orange, casting a beam of light through the gloom, while hundreds of other racks glow cold blue. Shot on a medium-format 6x7 film camera, 24mm lens, low angle, warm 400-speed color negative film, natural volumetric light, reflective polished floor, visible dust in the light beam. Avoid: logos, text, watermarks, HDR, CGI sheen, stock-photo posing.",
     "aspect": "16:9",
     "size": "2K",
+    "thinking": "high",
     "downscaled_to": "1800x1013 JPEG q2"
   }
 ]

@@ -32,7 +32,7 @@ ShowRssButtonInSectionTermListPage: true
 UseHugoToc: true
 cover:
   image: "images/posts/xing4-1-flash-no-nvidia-2026/cover.jpg"
-  alt: "A server room with rows of rack-mounted computing equipment, the racks receding into darkness with a single warm light source, suggesting the scale of a domestic AI training cluster."
+  alt: "A lone figure stands in a vast dark data center, looking up at towering rows of server racks. One rack glows warm orange among hundreds of cold blue ones, a beam of light cutting through the gloom."
   caption: "8,192 Huawei Ascend 910C chips, one training run, zero Nvidia GPUs. The scale of the commitment is the story."
   relative: true
   hidden: false
