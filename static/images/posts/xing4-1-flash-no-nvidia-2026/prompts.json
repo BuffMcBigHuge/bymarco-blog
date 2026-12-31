@@ -1,0 +1,12 @@
+[
+  {
+    "slot": "cover",
+    "file": "cover.jpg",
+    "source": "generated",
+    "model": "gemini-nano-banana-3",
+    "prompt": "A vast dark server room at night, endless rows of rack-mounted computing equipment receding into darkness, a single warm light source glowing in the distance, the racks disappearing into shadow, the scale of a domestic AI training cluster, moody chiaroscuro lighting, photorealistic, high contrast, professional editorial photography, no text, no logos",
+    "aspect": "16:9",
+    "size": "2K",
+    "downscaled_to": "1800x1013 JPEG q2"
+  }
+]
